@@ -12,8 +12,6 @@ The code is intentionally lightweight and uses only the Python standard library.
 - `method/`: implementations of MOON/2FFS and all benchmark methods.
 - `method/run_benchmarks.py`: unified benchmark runner over a directory of generated trees.
 
-Plotting notebooks, generated figures, and local benchmark outputs are not part of the clean reproducibility package.
-
 ## Methods
 
 The unified runner supports the following method names:
@@ -149,26 +147,6 @@ python3 code/method/run_benchmarks.py \
   --progress-every 10 \
   --overwrite
 ```
-
-## Output Files
-
-The unified runner writes:
-
-- `benchmark_results.jsonl`: one JSON row per tree and method.
-- `benchmark_results.csv`: flat per-run table.
-- `summary.json`: nested aggregate metrics.
-- `summary_table.csv`: compact aggregate table for paper tables.
-- `run_config.json`: benchmark configuration.
-
-The main reported metrics are:
-
-- `stopped_rate`: fraction of runs satisfying the fixed-confidence stopping rule.
-- `correct_rate`: fraction of recommended actions equal to the true optimal root action.
-- `sampling_count`: number of node samples or node visits, equal to fast queries plus slow queries (sampling count in paper).
-- `computation_bpu_time`: implementation-level bookkeeping primitive units (operation count in paper).
-- `runtime_sec`: wall-clock runtime in seconds.
-
-`sampling_count` is the fairest cross-method sampling-efficiency measure.`computation_bpu_time` is a diagnostic for implementation overhead and should be interpreted together with runtime.
 
 ## Reproducing Paper-Style Ablations
 
